@@ -1,10 +1,9 @@
 import asyncio
-import os
 import logging
 from aiogram import Bot, Dispatcher
-from aiogram.types import Message
-from aiogram.filters import Command
-from config.config import BOT_TOKEN
+from src.config.config import BOT_TOKEN
+
+from src.handlers.bot.bot_handler import bot_router
 
 
 logging.basicConfig(
@@ -15,7 +14,7 @@ logging.basicConfig(
 
 bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher()
-dp.include_routers()
+dp.include_routers(bot_router)
 
 async def main():
     logging.info("Bot is starting...")
